@@ -60,29 +60,13 @@ if __name__ == "__main__":
                     encoded_data = b'\xFF\xFF\x12' + base64.b64encode(data) + b'\n'
                     ser.write(encoded_data)
                     time.sleep(len(encoded_data) * 0.005)
-                except:
-                    pass
+                except Exception as e:
+                    print(e)
             if fd == ser:
                 try:
                     data  = ser.read_until(b'\n').decode(errors="ignore").strip()
                     decoded_data = base64.b64decode(data)
                     print(f"{len(data)} bytes from Serial")
                     tun.write(decoded_data)
-                except:
-                    pass
-    
-
-# while True:
-#     inputs = [tun, tcp.sock]
-#     outputs = []
-#     inputs,outputs,errs = select.select(inputs, outputs, inputs)
-#     for fd in inputs:
-#         if fd == tun:
-#             data = tun.read(2000)
-#             print(len(data), "from tun")
-#             tcp.send_data(data)
-#             print("sent")
-#         if fd == tcp.sock:
-#             data = tcp.receive_data()
-#             print(len(data), "from tcp")
-#             tun.write(data)
+                except Exception as e:
+                    print(e)
